@@ -1,0 +1,11 @@
+services:
+  tripllcate-bot:
+    build: .
+    container_name: tripllcate-script-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /app/data/requests.sqlite3
+    volumes:
+      - ./data:/app/data
